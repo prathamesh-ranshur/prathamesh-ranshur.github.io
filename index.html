@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prathamesh Ranshur — AI Engineering Portfolio</title>
+  <style>
+    :root {
+      --bg: #07070d;
+      --bg-card: rgba(16, 17, 28, 0.82);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f8fafc;
+      --muted: #a3b0c4;
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.35);
+
+      --reality: #ef4444;
+      --soul: #f97316;
+      --time: #22c55e;
+      --space: #3b82f6;
+      --mind: #eab308;
+      --power: #a855f7;
+      --pure: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% -10%, var(--accent-glow), transparent 60%),
+        radial-gradient(700px 420px at 85% 5%, rgba(168, 85, 247, 0.16), transparent 60%),
+        radial-gradient(600px 420px at 50% 100%, rgba(239, 68, 68, 0.10), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.5s ease;
+    }
+
+    /* Subtle starfield grid */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: min(1140px, 92vw);
+      margin: 0 auto;
+    }
+
+    /* Top Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 7, 13, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo-svg {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.22));
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .brand:hover .logo-svg {
+      transform: scale(1.06) rotate(-4deg);
+      filter: drop-shadow(0 0 16px var(--accent-glow));
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 15px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    .stone-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stone-dot-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .stone-dot-btn:hover,
+    .stone-dot-btn.active {
+      border-color: var(--btn-color, var(--pure));
+      box-shadow: 0 0 14px var(--btn-glow, rgba(255, 255, 255, 0.28));
+      background: rgba(255, 255, 255, 0.09);
+      transform: translateY(-1px);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--btn-color, var(--pure));
+      box-shadow: 0 0 8px var(--btn-color, var(--pure));
+    }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 38px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #e2e8f0;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .spectrum-text {
+      background: linear-gradient(90deg, var(--reality), var(--soul), var(--mind), var(--time), var(--space), var(--power), var(--pure));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      font-size: 16.5px;
+      color: var(--muted);
+      max-width: 58ch;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(120deg, var(--reality), var(--soul), var(--mind), var(--time), var(--space), var(--power));
+      background-size: 220% 220%;
+      color: #05050a;
+      border: none;
+      box-shadow: 0 8px 26px rgba(59, 130, 246, 0.28);
+      animation: spectrumShift 7s ease infinite;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(168, 85, 247, 0.36);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    @keyframes spectrumShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* Hero Emblem Panel */
+    .emblem-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 290px;
+    }
+
+    .orbit-ring {
+      position: relative;
+      width: 268px;
+      height: 268px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 42px var(--accent-glow), 0 0 48px rgba(0, 0, 0, 0.45);
+      transition: box-shadow 0.4s ease;
+    }
+
+    .hero-logo {
+      width: 158px;
+      height: 158px;
+      z-index: 2;
+      filter: drop-shadow(0 0 20px rgba(245, 196, 81, 0.45)) drop-shadow(0 0 10px rgba(255, 255, 255, 0.35));
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .orbit-ring.snapping .hero-logo {
+      transform: scale(1.14) rotate(360deg);
+      filter: drop-shadow(0 0 28px #ffffff);
+    }
+
+    .orbit-stone {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      background: radial-gradient(circle at 30% 30%, #ffffff, var(--s-color) 45%, #0b0b12 100%);
+      box-shadow: 0 0 18px var(--s-color), 0 0 32px var(--s-color);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .orbit-stone:hover {
+      transform: scale(1.28) !important;
+      box-shadow: 0 0 26px var(--s-color), 0 0 46px var(--s-color);
+    }
+
+    .orbit-stone[data-pos="0"] { top: -15px; left: 50%; transform: translateX(-50%); }
+    .orbit-stone[data-pos="1"] { top: 23%; right: -10px; }
+    .orbit-stone[data-pos="2"] { bottom: 23%; right: -10px; }
+    .orbit-stone[data-pos="3"] { bottom: -15px; left: 50%; transform: translateX(-50%); }
+    .orbit-stone[data-pos="4"] { bottom: 23%; left: -10px; }
+    .orbit-stone[data-pos="5"] { top: 23%; left: -10px; }
+
+    /* Filter Status */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 12px 0 22px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .filter-status {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .filter-status strong {
+      color: var(--text);
+    }
+
+    /* 6 Infinity Stones Grid */
+    .stones-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 42px;
+    }
+
+    .stone-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--c-color);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+    }
+
+    .stone-card:hover,
+    .stone-card.highlighted {
+      transform: translateY(-4px);
+      border-color: var(--c-color);
+      box-shadow: 0 12px 34px -10px var(--c-glow);
+    }
+
+    .stone-card.dimmed {
+      opacity: 0.36;
+    }
+
+    .stone-card.featured {
+      grid-column: span 2;
+    }
+
+    .stone-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stone-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--c-color);
+    }
+
+    .gem {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      transform: rotate(45deg);
+      background: radial-gradient(circle at 30% 30%, #ffffff, var(--c-color) 60%);
+      box-shadow: 0 0 12px var(--c-color);
+      flex-shrink: 0;
+    }
+
+    .stone-role {
+      font-size: 11px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .stone-card h2 {
+      font-size: 1.25rem;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .stone-card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pill {
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+    }
+
+    .pipeline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .stage {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      background: rgba(239, 68, 68, 0.1);
+      color: #fecaca;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .card-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--c-color);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      transition: all 0.2s ease;
+    }
+
+    .card-link:hover {
+      border-color: var(--c-color);
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .timeline {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .timeline li {
+      padding-left: 12px;
+      border-left: 2px solid var(--c-color);
+    }
+
+    .timeline strong {
+      color: var(--text);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    footer a:hover {
+      border-color: var(--accent);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 60;
+      background: #121320;
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 40px; }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      .stones-grid { grid-template-columns: 1fr 1fr; }
+      .stone-card.featured { grid-column: span 2; }
+    }
+
+    @media (max-width: 640px) {
+      .stones-grid { grid-template-columns: 1fr; }
+      .stone-card.featured { grid-column: span 1; }
+      .orbit-ring { width: 220px; height: 220px; }
+      .hero-logo { width: 126px; height: 126px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" id="brandHome" aria-label="Prathamesh Ranshur Home">
+        <!-- God Emperor Doom Gold & White Avengers-inspired A Logo -->
+        <svg class="logo-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="doomGoldNav" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="28%" stop-color="#f5c451" />
+              <stop offset="52%" stop-color="#fffef7" />
+              <stop offset="76%" stop-color="#d4af37" />
+              <stop offset="100%" stop-color="#b8860b" />
+            </linearGradient>
+            <linearGradient id="doomRingNav" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fef3c7" />
+              <stop offset="45%" stop-color="#d4af37" />
+              <stop offset="80%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#b8860b" />
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="58" r="44" stroke="url(#doomRingNav)" stroke-width="7.5" stroke-dasharray="106 34 94 42" stroke-dashoffset="16" />
+          <path d="M16 112 L64 8 L78 8 L78 59 L66 49 L66 34 L45 78 L66 78 L66 64 L82 77 L66 90 L66 86 L41 86 L31 112 Z" fill="url(#doomGoldNav)" stroke="#07070d" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M66 90 L78 81 L78 93 L66 93 Z" fill="url(#doomGoldNav)" stroke="#07070d" stroke-width="2" stroke-linejoin="round" />
+        </svg>
+        <div class="brand-text">
+          <strong>Prathamesh Ranshur</strong>
+          <span>AI Engineer · Multi-Agent Systems</span>
+        </div>
+      </a>
+
+      <nav class="stone-nav" aria-label="Infinity Stones Navigation">
+        <button type="button" class="stone-dot-btn active" data-filter="all" style="--btn-color:#ffffff;--btn-glow:rgba(255,255,255,0.3)">
+          <span class="dot"></span>All
+        </button>
+        <button type="button" class="stone-dot-btn" data-filter="reality" style="--btn-color:#ef4444;--btn-glow:rgba(239,68,68,0.4)">
+          <span class="dot"></span>Reality
+        </button>
+        <button type="button" class="stone-dot-btn" data-filter="soul" style="--btn-color:#f97316;--btn-glow:rgba(249,115,22,0.4)">
+          <span class="dot"></span>Soul
+        </button>
+        <button type="button" class="stone-dot-btn" data-filter="time" style="--btn-color:#22c55e;--btn-glow:rgba(34,197,94,0.4)">
+          <span class="dot"></span>Time
+        </button>
+        <button type="button" class="stone-dot-btn" data-filter="space" style="--btn-color:#3b82f6;--btn-glow:rgba(59,130,246,0.4)">
+          <span class="dot"></span>Space
+        </button>
+        <button type="button" class="stone-dot-btn" data-filter="mind" style="--btn-color:#eab308;--btn-glow:rgba(234,179,8,0.4)">
+          <span class="dot"></span>Mind
+        </button>
+        <button type="button" class="stone-dot-btn" data-filter="power" style="--btn-color:#a855f7;--btn-glow:rgba(168,85,247,0.4)">
+          <span class="dot"></span>Power
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div>
+        <div class="hero-eyebrow">Six Infinity Stones · One Engineering Portfolio</div>
+        <h1>Building <span class="spectrum-text">production AI systems</span> with speed, grounding &amp; guardrails.</h1>
+        <p>
+          Forward-deployed AI engineering focused on multi-agent orchestration, deterministic verification,
+          zero-trust redaction, hybrid RAG pipelines, and cloud-deployed developer tools.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="assembleBtn">Assemble All Stones</button>
+          <a class="btn btn-secondary" href="https://github.com/prathamesh-ranshur" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+          <button type="button" class="btn btn-secondary" id="copyUrlBtn">Copy Portfolio Link</button>
+        </div>
+      </div>
+
+      <div class="emblem-stage">
+        <div class="orbit-ring" id="orbitRing">
+          <!-- Hero God Emperor Doom Gold & White Avengers-inspired A Logo -->
+          <svg class="hero-logo" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="God Emperor Doom gold and white Avengers inspired A logo">
+            <defs>
+              <linearGradient id="doomGoldHero" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="22%" stop-color="#f5c451" />
+                <stop offset="48%" stop-color="#fffef7" />
+                <stop offset="72%" stop-color="#d4af37" />
+                <stop offset="88%" stop-color="#b8860b" />
+                <stop offset="100%" stop-color="#ffffff" />
+              </linearGradient>
+              <linearGradient id="doomRingHero" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="32%" stop-color="#f5c451" />
+                <stop offset="65%" stop-color="#d4af37" />
+                <stop offset="100%" stop-color="#fef3c7" />
+              </linearGradient>
+              <radialGradient id="whiteCore" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34" />
+                <stop offset="55%" stop-color="#f5c451" stop-opacity="0.14" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="60" cy="58" r="56" fill="url(#whiteCore)" />
+            <!-- Open interlocking ring -->
+            <circle cx="60" cy="58" r="44" stroke="url(#doomRingHero)" stroke-width="8" stroke-dasharray="106 34 94 42" stroke-dashoffset="16" />
+            <circle cx="60" cy="58" r="44" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="106 34 94 42" stroke-dashoffset="16" />
+            <!-- Full Avengers A with integrated right-pointing arrow & lower stem -->
+            <path d="M16 112 L64 8 L78 8 L78 59 L66 49 L66 34 L45 78 L66 78 L66 64 L82 77 L66 90 L66 86 L41 86 L31 112 Z" fill="url(#doomGoldHero)" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round" />
+            <!-- Lower right vertical stem below the arrow notch -->
+            <path d="M66 91 L78 81 L78 93 L66 93 Z" fill="url(#doomGoldHero)" stroke="#ffffff" stroke-width="1.15" stroke-linejoin="round" />
+            <!-- Inner white bevel highlight along the main diagonal leg -->
+            <path d="M22 108 L66 13 L73 13 L66 28 L34 108 Z" fill="#ffffff" fill-opacity="0.22" />
+          </svg>
+
+          <button type="button" class="orbit-stone" data-pos="0" data-filter="reality" title="Reality Stone — Flagship Project" style="--s-color:#ef4444" aria-label="Focus Reality Stone"></button>
+          <button type="button" class="orbit-stone" data-pos="1" data-filter="soul" title="Soul Stone — AI Agents" style="--s-color:#f97316" aria-label="Focus Soul Stone"></button>
+          <button type="button" class="orbit-stone" data-pos="2" data-filter="time" title="Time Stone — Build Timeline" style="--s-color:#22c55e" aria-label="Focus Time Stone"></button>
+          <button type="button" class="orbit-stone" data-pos="3" data-filter="space" title="Space Stone — Cloud & APIs" style="--s-color:#3b82f6" aria-label="Focus Space Stone"></button>
+          <button type="button" class="orbit-stone" data-pos="4" data-filter="mind" title="Mind Stone — Tech Stack" style="--s-color:#eab308" aria-label="Focus Mind Stone"></button>
+          <button type="button" class="orbit-stone" data-pos="5" data-filter="power" title="Power Stone — Security & Guardrails" style="--s-color:#a855f7" aria-label="Focus Power Stone"></button>
+        </div>
+      </div>
+    </section>
+
+    <div class="filter-bar">
+      <div class="filter-status" id="filterStatus">Showing <strong>all 6 Infinity Stones</strong> — click any stone to focus its power and section.</div>
+      <div class="filter-status" id="activeStoneMeta">Aura: God Emperor Doom Gold &amp; White</div>
+    </div>
+
+    <section class="stones-grid" id="stonesGrid" aria-label="Portfolio sections mapped to the six Infinity Stones">
+      <!-- 1. Reality Stone (Red) — Flagship Project -->
+      <article class="stone-card featured" id="stone-reality" data-stone="reality" style="--c-color:#ef4444;--c-glow:rgba(239,68,68,0.45)">
+        <div class="stone-header">
+          <span class="stone-badge"><span class="gem"></span>Reality Stone · Flagship Project</span>
+          <span class="stone-role">Live on Render</span>
+        </div>
+        <h2>Onboarding Blocker Agent</h2>
+        <p>
+          Multi-agent B2B onboarding diagnostics app that ingests raw customer setup logs across SSO, webhooks,
+          API auth, CORS/networking, rate limits, and TLS/DNS—scrubbing secrets before any LLM call and verifying
+          every cited fix deterministically against 6 indexed Markdown runbooks (45 chunks).
+        </p>
+        <div class="pipeline" aria-label="6-stage LangGraph pipeline">
+          <span class="stage">1. Redact</span>
+          <span class="stage">2. Cache</span>
+          <span class="stage">3. Triage</span>
+          <span class="stage">4. RAG (ChromaDB)</span>
+          <span class="stage">5. Specialist (Gemini)</span>
+          <span class="stage">6. Verify</span>
+        </div>
+        <div class="card-actions">
+          <a class="card-link" href="https://onboarding-blocker-agent.onrender.com" target="_blank" rel="noopener noreferrer">Open Live Demo ↗</a>
+          <a class="card-link" href="https://onboarding-blocker-agent.onrender.com/docs" target="_blank" rel="noopener noreferrer">Swagger API Docs ↗</a>
+          <a class="card-link" href="https://github.com/prathamesh-ranshur/onboarding-blocker-agent" target="_blank" rel="noopener noreferrer">Source Code ↗</a>
+        </div>
+      </article>
+
+      <!-- 2. Soul Stone (Orange) — AI & Multi-Agent -->
+      <article class="stone-card" id="stone-soul" data-stone="soul" style="--c-color:#f97316;--c-glow:rgba(249,115,22,0.45)">
+        <div class="stone-header">
+          <span class="stone-badge"><span class="gem"></span>Soul Stone · Agents</span>
+          <span class="stone-role">Orchestration</span>
+        </div>
+        <h2>Multi-Agent Architecture</h2>
+        <p>
+          Stateful LangGraph workflows with model tiering, SQLite checkpointer fallback, deterministic
+          citation verification, and typed MCP Python SDK v2 tooling for IDE agents like Cline.
+        </p>
+        <div class="pill-row">
+          <span class="pill">LangGraph StateGraph</span>
+          <span class="pill">Gemini 3.5 Flash-Lite</span>
+          <span class="pill">MCP SDK v2</span>
+          <span class="pill">Citation Verifier</span>
+        </div>
+      </article>
+
+      <!-- 3. Time Stone (Green) — Build Timeline -->
+      <article class="stone-card" id="stone-time" data-stone="time" style="--c-color:#22c55e;--c-glow:rgba(34,197,94,0.45)">
+        <div class="stone-header">
+          <span class="stone-badge"><span class="gem"></span>Time Stone · Evolution</span>
+          <span class="stone-role">Build Log</span>
+        </div>
+        <h2>Shipped Milestones</h2>
+        <ul class="timeline">
+          <li><strong>Phase 1:</strong> Core LangGraph agent, zero-LLM regex redactor &amp; MCP v2 server.</li>
+          <li><strong>Phase 2:</strong> Custom HUD, SSE streaming, live 6-stage latency stepper &amp; Manage Docs drawer.</li>
+          <li><strong>Phase 3:</strong> Strict CSP, prompt-injection guardrails, 6 runbooks &amp; pytest eval suite.</li>
+          <li><strong>Phase 4:</strong> Google Drive sync script, ChromaDB persistence &amp; live Render Docker deploy.</li>
+        </ul>
+      </article>
+
+      <!-- 4. Space Stone (Blue) — Cloud & APIs -->
+      <article class="stone-card" id="stone-space" data-stone="space" style="--c-color:#3b82f6;--c-glow:rgba(59,130,246,0.45)">
+        <div class="stone-header">
+          <span class="stone-badge"><span class="gem"></span>Space Stone · Cloud</span>
+          <span class="stone-role">Deployment</span>
+        </div>
+        <h2>APIs, Cloud &amp; Sync</h2>
+        <p>
+          Containerized FastAPI service with REST + SSE streaming endpoints, dynamic port binding on Render,
+          persistent ChromaDB storage, optional Redis Cloud caching, and Google Drive API runbook syncing.
+        </p>
+        <div class="pill-row">
+          <span class="pill">FastAPI + SSE</span>
+          <span class="pill">Docker / Render</span>
+          <span class="pill">ChromaDB</span>
+          <span class="pill">Redis Cloud</span>
+          <span class="pill">Google Drive API</span>
+          <span class="pill">GitHub Actions CI</span>
+        </div>
+      </article>
+
+      <!-- 5. Mind Stone (Yellow) — Core Stack -->
+      <article class="stone-card" id="stone-mind" data-stone="mind" style="--c-color:#eab308;--c-glow:rgba(234,179,8,0.45)">
+        <div class="stone-header">
+          <span class="stone-badge"><span class="gem"></span>Mind Stone · Skills</span>
+          <span class="stone-role">Stack</span>
+        </div>
+        <h2>Technical Toolkit</h2>
+        <p>
+          End-to-end engineering across backend services, retrieval pipelines, evaluation harnesses,
+          and zero-build responsive interfaces.
+        </p>
+        <div class="pill-row">
+          <span class="pill">Python 3.11+</span>
+          <span class="pill">uv</span>
+          <span class="pill">LangChain</span>
+          <span class="pill">Pydantic</span>
+          <span class="pill">Pytest</span>
+          <span class="pill">Ruff</span>
+          <span class="pill">HTML / CSS / JS</span>
+          <span class="pill">PowerShell</span>
+        </div>
+      </article>
+
+      <!-- 6. Power Stone (Purple) — Security & Guardrails -->
+      <article class="stone-card featured" id="stone-power" data-stone="power" style="--c-color:#a855f7;--c-glow:rgba(168,85,247,0.45)">
+        <div class="stone-header">
+          <span class="stone-badge"><span class="gem"></span>Power Stone · Security</span>
+          <span class="stone-role">Zero-Trust</span>
+        </div>
+        <h2>Guardrails &amp; Hardening Protocols</h2>
+        <p>
+          Built defensively from day one: idempotent regex secret scrubbing before LLM exposure,
+          prompt-injection blocking inside the triage node, outbound sanitization, optional constant-time
+          <code>X-API-Key</code> auth, per-IP sliding-window rate limiting, path-traversal checks on doc
+          uploads/deletes, and strict CSP with zero <code>'unsafe-inline'</code> directives.
+        </p>
+        <div class="pill-row">
+          <span class="pill">Idempotent PII/Secret Redaction</span>
+          <span class="pill">Prompt-Injection Guardrail</span>
+          <span class="pill">Strict CSP</span>
+          <span class="pill">Rate Limiter</span>
+          <span class="pill">Path-Traversal Protection</span>
+          <span class="pill">Constant-Time Auth</span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div>© <span id="year"></span> Prathamesh Ranshur · Built for GitHub Pages</div>
+    <div>
+      <a href="https://github.com/prathamesh-ranshur" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+      <a href="https://onboarding-blocker-agent.onrender.com" target="_blank" rel="noopener noreferrer">Live Demo</a> ·
+      <a href="https://github.com/prathamesh-ranshur/onboarding-blocker-agent" target="_blank" rel="noopener noreferrer">Repository</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STONE_META = {
+      all: {
+        label: "all 6 Infinity Stones",
+        aura: "God Emperor Doom Gold & White",
+        accent: "#3b82f6",
+        glow: "rgba(59, 130, 246, 0.35)"
+      },
+      reality: {
+        label: "Reality Stone (Red) — Flagship Project",
+        aura: "Reality Red",
+        accent: "#ef4444",
+        glow: "rgba(239, 68, 68, 0.42)"
+      },
+      soul: {
+        label: "Soul Stone (Orange) — Multi-Agent Architecture",
+        aura: "Soul Orange",
+        accent: "#f97316",
+        glow: "rgba(249, 115, 22, 0.42)"
+      },
+      time: {
+        label: "Time Stone (Green) — Build Timeline",
+        aura: "Time Green",
+        accent: "#22c55e",
+        glow: "rgba(34, 197, 94, 0.40)"
+      },
+      space: {
+        label: "Space Stone (Blue) — Cloud & APIs",
+        aura: "Space Blue",
+        accent: "#3b82f6",
+        glow: "rgba(59, 130, 246, 0.44)"
+      },
+      mind: {
+        label: "Mind Stone (Yellow) — Technical Stack",
+        aura: "Mind Yellow",
+        accent: "#eab308",
+        glow: "rgba(234, 179, 8, 0.38)"
+      },
+      power: {
+        label: "Power Stone (Purple) — Security & Guardrails",
+        aura: "Power Purple",
+        accent: "#a855f7",
+        glow: "rgba(168, 85, 247, 0.44)"
+      }
+    };
+
+    const filterStatus = document.getElementById("filterStatus");
+    const activeStoneMeta = document.getElementById("activeStoneMeta");
+    const orbitRing = document.getElementById("orbitRing");
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
+    function selectStone(stoneKey, shouldScroll = false) {
+      const meta = STONE_META[stoneKey] || STONE_META.all;
+      document.documentElement.style.setProperty("--accent", meta.accent);
+      document.documentElement.style.setProperty("--accent-glow", meta.glow);
+
+      document.querySelectorAll(".stone-dot-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === stoneKey);
+      });
+
+      document.querySelectorAll(".stone-card").forEach((card) => {
+        if (stoneKey === "all") {
+          card.classList.remove("dimmed", "highlighted");
+        } else {
+          const isMatch = card.dataset.stone === stoneKey;
+          card.classList.toggle("highlighted", isMatch);
+          card.classList.toggle("dimmed", !isMatch);
+        }
+      });
+
+      filterStatus.innerHTML = stoneKey === "all"
+        ? `Showing <strong>${meta.label}</strong> — click any stone to focus its power and section.`
+        : `Focused: <strong>${meta.label}</strong>`;
+      activeStoneMeta.textContent = `Aura: ${meta.aura}`;
+
+      if (shouldScroll && stoneKey !== "all") {
+        const target = document.getElementById(`stone-${stoneKey}`);
+        target?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    document.querySelectorAll("[data-filter]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const key = el.dataset.filter;
+        const isOrbit = el.classList.contains("orbit-stone");
+        selectStone(key, isOrbit);
+      });
+    });
+
+    document.getElementById("assembleBtn").addEventListener("click", () => {
+      selectStone("all", false);
+      orbitRing.classList.remove("snapping");
+      void orbitRing.offsetWidth;
+      orbitRing.classList.add("snapping");
+      showToast("All 6 Infinity Stones assembled.");
+      setTimeout(() => orbitRing.classList.remove("snapping"), 550);
+    });
+
+    document.getElementById("brandHome").addEventListener("click", () => {
+      selectStone("all", false);
+    });
+
+    document.getElementById("copyUrlBtn").addEventListener("click", async () => {
+      const url = "https://prathamesh-ranshur.github.io";
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(url);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = url;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        showToast("Copied portfolio URL: " + url);
+      } catch {
+        showToast(url);
+      }
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
