@@ -5,7 +5,7 @@
   "headlinePrefix": "Building ",
   "headlineAccent": "production AI systems",
   "headlineSuffix": " with speed, grounding & guardrails.",
-  "bioHtml": "I'm <strong>Prathamesh Ranshur</strong>, an AI &amp; Agentic AI Engineer with <strong>4+ years</strong> of experience designing production Generative AI systems across enterprise IT, healthcare, and developer tooling. Currently at <strong>Tata Consultancy Services (TCS)</strong>, building automated AI analysis and quality-evaluation pipelines—certified <strong>OCI 2025 Generative AI Professional</strong> (B.E. IT).",
+  "bioHtml": "I'm <strong>Prathamesh Ranshur</strong>, an AI &amp; Agentic AI Engineer with <strong>4+ years</strong> of experience designing production Generative AI systems across enterprise IT, healthcare, and developer tooling. Currently at <strong>Tata Consultancy Services (TCS)</strong>, building an <strong>AI Automation QA Analysis tool</strong> to evaluate the quality of tickets worked on—certified <strong>OCI 2025 Generative AI Professional</strong> (B.E. IT).",
   "email": "prathameshranshur@gmail.com",
   "linkedin": "https://www.linkedin.com/in/prathamesh-ranshur-6352a6178",
   "github": "https://github.com/prathamesh-ranshur",
@@ -41,18 +41,17 @@
       ]
     },
     "soul": {
-      "badge": "Soul Stone · Agents & RAG",
-      "role": "60x Faster · 92% Routing",
-      "title": "Agentic Prior Auth & Enterprise RAG",
-      "body": "Built stateful LangGraph pipelines automating healthcare/insurance prior authorizations (accelerating approvals from days to minutes), Weaviate hybrid search cutting policy lookup times 60x, and Azure GPT-4o embedding routing at 92% accuracy.",
+      "badge": "Soul Stone · Agents & QA",
+      "role": "TCS · 92% Routing",
+      "title": "AI Automation QA & Agentic Workflows",
+      "body": "Building an AI Automation QA Analysis tool at TCS to check the quality of tickets worked on, plus stateful LangGraph pipelines for enterprise automation and Azure GPT-4o embedding routing at 92% accuracy.",
       "pills": [
         "LangGraph",
-        "LlamaIndex",
         "LangChain v0.3+",
         "Azure OpenAI (GPT-4o/o1)",
+        "Gemini",
         "Claude 3.5 Sonnet",
-        "Weaviate Hybrid",
-        "Flowise",
+        "Ticket QA Analysis",
         "n8n"
       ]
     },
@@ -63,7 +62,7 @@
       "timeline": [
         {
           "label": "TCS (Apr 2026 – Present):",
-          "text": "AI & Agentic AI Engineer building knowledge-base analysis & quality eval systems (Azure Functions v2, ServiceNow, private VNet)."
+          "text": "AI & Agentic AI Engineer building an AI Automation QA Analysis tool to evaluate the quality of tickets worked on (Azure Functions v2, ServiceNow, private VNet)."
         },
         {
           "label": "Cavista Technology (3.5 yrs):",
@@ -104,7 +103,7 @@
         "Python (Asyncio)",
         "FastAPI & Pydantic v2",
         "Gemini & Azure OpenAI",
-        "ChromaDB & Weaviate",
+        "ChromaDB",
         "Redis Semantic Cache",
         "PostgreSQL (JSONB/RLS)",
         "Azure SQL",
