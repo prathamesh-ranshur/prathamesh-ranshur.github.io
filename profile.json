@@ -1,3 +1,6 @@
+Here is your updated **`profile.json`** with `cards.mind` wired to your live Vercel deployment (matching the same `links` + `pills` schema as your other cards so it renders cleanly):
+
+```json
 {
   "name": "Prathamesh Ranshur",
   "brandSubtitle": "AI & Agentic AI Engineer · TCS · Pune, India",
@@ -95,19 +98,33 @@
       ]
     },
     "mind": {
-      "badge": "Mind Stone · Core Stack",
-      "role": "Tech Toolkit",
-      "title": "Engineering Stack",
-      "body": "End-to-end delivery across async Python backends, high-dimensional vector search, semantic caching, and structured LLM evaluation harnesses.",
+      "badge": "Mind Stone · AI Tutor Project",
+      "role": "Live on Vercel",
+      "title": "NoteForge Tutor",
+      "body": "AI Study & Technical Interview platform featuring an 11-topic Quiz & Interview Arena, 44-problem GeeksforGeeks Python Code Solver (Pyodide WASM + ChromaDB search), real-time web link & PDF analyzer, always-on Gemini AI Tutor chatbot, and Gemini Live voice.",
       "pills": [
-        "Python (Asyncio)",
         "FastAPI & Pydantic v2",
-        "Gemini & Azure OpenAI",
+        "Pyodide WASM",
         "ChromaDB",
-        "Redis Semantic Cache",
-        "PostgreSQL (JSONB/RLS)",
-        "Azure SQL",
-        "Pytest & Ruff"
+        "Gemini Live & 3.5/3.8",
+        "44 GfG Problems",
+        "11-Topic Quiz Arena",
+        "Strict CSP",
+        "Vercel"
+      ],
+      "links": [
+        {
+          "label": "Open Live Demo ↗",
+          "url": "https://noteforge-tutor.vercel.app/"
+        },
+        {
+          "label": "Swagger API Docs ↗",
+          "url": "https://noteforge-tutor.vercel.app/docs"
+        },
+        {
+          "label": "Source Code ↗",
+          "url": "https://github.com/prathamesh-ranshur/noteforge-tutor"
+        }
       ]
     },
     "power": {
@@ -128,3 +145,7 @@
     }
   }
 }
+
+```
+
+Commit and push `profile.json` in your `prathamesh-ranshur.github.io` repo and your Mind Stone card will link straight to `[https://noteforge-tutor.vercel.app/](https://noteforge-tutor.vercel.app/)`.
