@@ -1,6 +1,3 @@
-Here is your updated **`profile.json`** with `cards.mind` wired to your live Vercel deployment (matching the same `links` + `pills` schema as your other cards so it renders cleanly):
-
-```json
 {
   "name": "Prathamesh Ranshur",
   "brandSubtitle": "AI & Agentic AI Engineer · TCS · Pune, India",
@@ -145,7 +142,3 @@ Here is your updated **`profile.json`** with `cards.mind` wired to your live Ver
     }
   }
 }
-
-```
-
-Commit and push `profile.json` in your `prathamesh-ranshur.github.io` repo and your Mind Stone card will link straight to `[https://noteforge-tutor.vercel.app/](https://noteforge-tutor.vercel.app/)`.
